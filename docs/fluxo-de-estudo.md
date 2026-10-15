@@ -5,14 +5,16 @@ Cada etapa do [roteiro](roteiro.md) é estudada numa branch própria e entra na 
 ## Nomes de branch
 
 ```
-estudo/<nº da etapa>-<assunto>
+estudo/<nº da etapa>-<assunto>.RT
 ```
+
+O sufixo `.RT` (iniciais do autor) vai em **todas** as branches, de qualquer prefixo.
 
 | Prefixo | Uso | Exemplo |
 |---|---|---|
-| `estudo/` | Uma etapa do roteiro | `estudo/02-oauth-mtls`, `estudo/03-cob` |
-| `fix/` | Correção | `fix/token-expirado` |
-| `docs/` | Só documentação | `docs/fluxo-de-estudo` |
+| `estudo/` | Uma etapa do roteiro | `estudo/01-conceitos.RT`, `estudo/02-oauth-mtls.RT` |
+| `fix/` | Correção | `fix/token-expirado.RT` |
+| `docs/` | Só documentação | `docs/fluxo-de-estudo.RT` |
 
 > A data não vai no nome: o Git já registra a data de cada commit.
 
@@ -22,14 +24,14 @@ estudo/<nº da etapa>-<assunto>
 # 1. Partir da main atualizada
 git checkout main
 git pull
-git checkout -b estudo/02-oauth-mtls
+git checkout -b estudo/02-oauth-mtls.RT
 
 # 2. Estudar com commits pequenos
 git add .
 git commit -m "docs: anotacoes sobre mTLS"
 
 # 3. Enviar e abrir Pull Request
-git push -u origin estudo/02-oauth-mtls
+git push -u origin estudo/02-oauth-mtls.RT
 gh pr create --fill
 
 # 4. Revisar no GitHub e fazer o merge
