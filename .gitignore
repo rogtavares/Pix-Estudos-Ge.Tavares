@@ -6,3 +6,4 @@
 .venv/
 __pycache__/
 privado/
+http-client/http-client.private.env.json
