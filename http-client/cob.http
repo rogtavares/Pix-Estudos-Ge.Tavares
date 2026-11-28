@@ -1,0 +1,86 @@
+# ============================================================
+# COB - Cobranças Imediatas
+# ============================================================
+
+### Criar cobrança imediata (txid definido pelo recebedor)
+PUT {{baseUrl}}/cob/{{txid}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "calendario": {
+    "expiracao": 3600
+  },
+  "devedor": {
+    "cnpj": "12345678000195",
+    "nome": "Empresa de Serviços SA"
+  },
+  "valor": {
+    "original": "37.00",
+    "modalidadeAlteracao": 1
+  },
+  "chave": "7d9f0335-8dcc-4054-9bf9-0dbd61d36906",
+  "solicitacaoPagador": "Serviço realizado.",
+  "infoAdicionais": [
+    { "nome": "Campo 1", "valor": "Informação Adicional1" }
+  ]
+}
+
+###
+
+### Criar cobrança imediata (txid gerado pelo PSP)
+POST {{baseUrl}}/cob
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "calendario": {
+    "expiracao": 3600
+  },
+  "devedor": {
+    "cnpj": "12345678000195",
+    "nome": "Empresa de Serviços SA"
+  },
+  "valor": {
+    "original": "37.00"
+  },
+  "chave": "7d9f0335-8dcc-4054-9bf9-0dbd61d36906",
+  "solicitacaoPagador": "Serviço realizado."
+}
+
+###
+
+### Consultar cobrança imediata
+GET {{baseUrl}}/cob/{{txid}}
+Authorization: Bearer {{token}}
+
+###
+
+### Revisar cobrança imediata
+PATCH {{baseUrl}}/cob/{{txid}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "valor": {
+    "original": "50.00"
+  },
+  "solicitacaoPagador": "Valor atualizado."
+}
+
+###
+
+### Listar cobranças imediatas
+GET {{baseUrl}}/cob?inicio=2024-01-01T00:00:00Z&fim=2024-12-31T23:59:59Z&paginacao.paginaAtual=0&paginacao.itensPorPagina=10
+Authorization: Bearer {{token}}
+
+###
+
+### Remover cobrança imediata
+PATCH {{baseUrl}}/cob/{{txid}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "REMOVIDA_PELO_USUARIO_RECEBEDOR"
+}

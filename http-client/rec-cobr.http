@@ -1,0 +1,139 @@
+# ============================================================
+# REC - Recorrências
+# ============================================================
+
+### Criar recorrência
+POST {{baseUrl}}/rec
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "vinculo": {
+    "contrato": "63100862",
+    "devedor": {
+      "cpf": "45164632481",
+      "nome": "Fulano de Tal"
+    },
+    "objeto": "Serviço de Streamming de Música."
+  },
+  "calendario": {
+    "dataFinal": "2026-04-01",
+    "dataInicial": "2025-04-01",
+    "periodicidade": "MENSAL"
+  },
+  "valor": {
+    "valorRec": "35.00"
+  },
+  "politicaRetentativa": "NAO_PERMITE"
+}
+
+###
+
+### Consultar recorrência
+GET {{baseUrl}}/rec/{{idRec}}
+Authorization: Bearer {{token}}
+
+###
+
+### Listar recorrências
+GET {{baseUrl}}/rec?inicio=2024-01-01T00:00:00Z&fim=2024-12-31T23:59:59Z&paginacao.paginaAtual=0&paginacao.itensPorPagina=10
+Authorization: Bearer {{token}}
+
+###
+
+### Cancelar recorrência
+PATCH {{baseUrl}}/rec/{{idRec}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "CANCELADA"
+}
+
+# ============================================================
+# SOLICREC - Solicitações de Confirmação de Recorrência
+# ============================================================
+
+### Criar solicitação de confirmação
+POST {{baseUrl}}/solicrec
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idRec": "{{idRec}}",
+  "calendario": {
+    "dataExpiracaoSolicitacao": "2025-12-20T12:17:11.926Z"
+  },
+  "destinatario": {
+    "agencia": "2569",
+    "conta": "550689",
+    "cpf": "15231470190",
+    "ispbParticipante": "91193552"
+  }
+}
+
+###
+
+### Consultar solicitação
+GET {{baseUrl}}/solicrec/{{idSolicRec}}
+Authorization: Bearer {{token}}
+
+###
+
+### Cancelar solicitação
+PATCH {{baseUrl}}/solicrec/{{idSolicRec}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "CANCELADA"
+}
+
+# ============================================================
+# COBR - Cobranças Recorrentes
+# ============================================================
+
+### Criar cobrança recorrente (txid gerado pelo PSP)
+POST {{baseUrl}}/cobr
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idRec": "{{idRec}}",
+  "calendario": {
+    "dataDeVencimento": "2025-04-15"
+  },
+  "valor": {
+    "original": "35.00"
+  },
+  "ajusteDiaUtil": true
+}
+
+###
+
+### Consultar cobrança recorrente
+GET {{baseUrl}}/cobr/{{txidCobR}}
+Authorization: Bearer {{token}}
+
+###
+
+### Listar cobranças recorrentes
+GET {{baseUrl}}/cobr?inicio=2024-01-01T00:00:00Z&fim=2024-12-31T23:59:59Z&paginacao.paginaAtual=0&paginacao.itensPorPagina=10
+Authorization: Bearer {{token}}
+
+###
+
+### Cancelar cobrança recorrente
+PATCH {{baseUrl}}/cobr/{{txidCobR}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "CANCELADA"
+}
+
+###
+
+### Solicitar retentativa de cobrança
+POST {{baseUrl}}/cobr/{{txidCobR}}/retentativa/2025-05-01
+Authorization: Bearer {{token}}

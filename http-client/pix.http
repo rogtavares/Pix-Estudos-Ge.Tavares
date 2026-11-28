@@ -1,0 +1,30 @@
+# ============================================================
+# PIX - Pix Recebidos e Devoluções
+# ============================================================
+
+### Consultar Pix por e2eid
+GET {{baseUrl}}/pix/{{e2eid}}
+Authorization: Bearer {{token}}
+
+###
+
+### Listar Pix recebidos
+GET {{baseUrl}}/pix?inicio=2024-01-01T00:00:00Z&fim=2024-12-31T23:59:59Z&paginacao.paginaAtual=0&paginacao.itensPorPagina=10
+Authorization: Bearer {{token}}
+
+###
+
+### Solicitar devolução
+PUT {{baseUrl}}/pix/{{e2eid}}/devolucao/{{devolucaoId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "valor": "7.89"
+}
+
+###
+
+### Consultar devolução
+GET {{baseUrl}}/pix/{{e2eid}}/devolucao/{{devolucaoId}}
+Authorization: Bearer {{token}}

@@ -1,0 +1,30 @@
+# ============================================================
+# WEBHOOK - Gerenciamento de Notificações
+# ============================================================
+
+### Configurar webhook
+PUT {{baseUrl}}/webhook/{{chave}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "webhookUrl": "https://meu-sistema.com/api/webhook/"
+}
+
+###
+
+### Consultar webhook
+GET {{baseUrl}}/webhook/{{chave}}
+Authorization: Bearer {{token}}
+
+###
+
+### Listar webhooks
+GET {{baseUrl}}/webhook?inicio=2024-01-01T00:00:00Z&fim=2024-12-31T23:59:59Z
+Authorization: Bearer {{token}}
+
+###
+
+### Cancelar webhook
+DELETE {{baseUrl}}/webhook/{{chave}}
+Authorization: Bearer {{token}}

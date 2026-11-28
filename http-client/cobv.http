@@ -1,0 +1,61 @@
+# ============================================================
+# COBV - Cobranças com Vencimento
+# ============================================================
+
+### Criar cobrança com vencimento
+PUT {{baseUrl}}/cobv/{{txid}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "calendario": {
+    "dataDeVencimento": "2025-12-31",
+    "validadeAposVencimento": 30
+  },
+  "devedor": {
+    "logradouro": "Alameda Souza, Numero 80, Bairro Braz",
+    "cidade": "Recife",
+    "uf": "PE",
+    "cep": "70011750",
+    "cpf": "12345678909",
+    "nome": "Francisco da Silva"
+  },
+  "valor": {
+    "original": "123.45",
+    "multa": {
+      "modalidade": "2",
+      "valorPerc": "15.00"
+    },
+    "juros": {
+      "modalidade": "2",
+      "valorPerc": "2.00"
+    }
+  },
+  "chave": "5f84a4c5-c5cb-4599-9f13-7eb4d419dacc",
+  "solicitacaoPagador": "Cobrança dos serviços prestados."
+}
+
+###
+
+### Consultar cobrança com vencimento
+GET {{baseUrl}}/cobv/{{txid}}
+Authorization: Bearer {{token}}
+
+###
+
+### Revisar cobrança com vencimento
+PATCH {{baseUrl}}/cobv/{{txid}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "valor": {
+    "original": "150.00"
+  }
+}
+
+###
+
+### Listar cobranças com vencimento
+GET {{baseUrl}}/cobv?inicio=2024-01-01T00:00:00Z&fim=2024-12-31T23:59:59Z&paginacao.paginaAtual=0&paginacao.itensPorPagina=10
+Authorization: Bearer {{token}}
